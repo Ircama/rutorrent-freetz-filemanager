@@ -240,7 +240,7 @@
                     timeout: timeoutMs,
                     async: true,
                     cache: false,
-                    data: { action: flm.utils.json_encode(payload) },
+                    data: { action: JSON.stringify(payload) },
                     dataType: 'text',
                     success: function(text) {
                         var endTime = Date.now();

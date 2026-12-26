@@ -164,11 +164,12 @@ export function FsBrowser(fm) {
                     theWebUI.resize();
                     // display table columns
                     table.refreshRows();
-                    flm.triggerEvent('browserVisible', [self]);
+
+                    flm.EVENTS.navigationVisible.trigger(flm.currentPath);
                 });
             }
         } else {
-            flm.triggerEvent('browserVisible', [self]);
+            flm.EVENTS.navigationVisible.trigger(flm.currentPath);
         }
     };
 
@@ -196,8 +197,9 @@ export function FsBrowser(fm) {
             theContextMenu.clear();
             self.selectedEntries = self.getSelection(false);
 
-            var menuEntries = self.getEntryMenu(self.selectedTarget, self.selectedEntries);
-            flm.triggerEvent('entryMenu', [menuEntries, self.selectedTarget]);
+            let menuEntries = self.getEntryMenu(self.selectedTarget, self.selectedEntries);
+
+            flm.EVENTS.entryMenu.trigger(menuEntries, self.selectedTarget)
 
             $.each(menuEntries, function (index, value) {
                 theContextMenu.add(value);
@@ -255,9 +257,7 @@ export function FsBrowser(fm) {
     };
 
     this.onContextMenu = function (call) {
-        flm.onEvent('entryMenu', (e, menu, path) => {
-            call(menu, path);
-        });
+        flm.EVENTS.entryMenu.on((e, menu, path) => call(menu, path));
     };
 
     this.getEntryMenu = function (target, entries) {
@@ -306,7 +306,7 @@ export function FsBrowser(fm) {
                 flm.actions.createTorrent(target);
             } : null]);
             create_sub.push([CMENU_SEP]);
-            create_sub.push([theUILang.fcNewDir, "flm.ui.getDialogs().showDialog('mkdir')"]);
+            create_sub.push([theUILang.fcNewDir, () => flm.ui.getDialogs().showDialog('mkdir')]);
 
             if (!utils.hasDir(entries)) {
                 create_sub.push([CMENU_SEP]);
@@ -317,10 +317,10 @@ export function FsBrowser(fm) {
             menu.push([CMENU_SEP]);
 
 
-            menu.push([theUILang.fCopy, "flm.ui.getDialogs().showDialog('copy')"]);
-            menu.push([theUILang.fMove, "flm.ui.getDialogs().showDialog('move')"]);
-            menu.push([theUILang.fDelete, "flm.ui.getDialogs().showDialog('delete')"]);
-            menu.push([theUILang.fRename, (entries.length > 1) ? null : "flm.ui.getDialogs().showDialog('rename')"]);
+            menu.push([theUILang.fCopy, () => flm.ui.getDialogs().showDialog('copy')]);
+            menu.push([theUILang.fMove, () => flm.ui.getDialogs().showDialog('move')]);
+            menu.push([theUILang.fDelete, () => flm.ui.getDialogs().showDialog('delete')]);
+            menu.push([theUILang.fRename, (entries.length > 1) ? null : () => flm.ui.getDialogs().showDialog('rename')]);
 
             menu.push([CMENU_SEP]);
 
@@ -332,7 +332,7 @@ export function FsBrowser(fm) {
                 flm.actions.doMediainfo(target);
             }]);
         } else {
-            menu.push([theUILang.fcNewDir, "flm.ui.getDialogs().showDialog('mkdir')"]);
+            menu.push([theUILang.fcNewDir, () => flm.ui.getDialogs().showDialog('mkdir')]);
         }
 
         if (menu[menu.length - 1][0] !== CMENU_SEP) {
@@ -341,7 +341,7 @@ export function FsBrowser(fm) {
 
         /*  menu.push(["Permissions", "flm.ui.showPermissions()"]);*/
 
-        menu.push([theUILang.fRefresh, "flm.goToPath(flm.currentPath)"]);
+        menu.push([theUILang.fRefresh, () => flm.goToPath(flm.currentPath)]);
 
         return menu;
     };

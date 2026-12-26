@@ -256,9 +256,10 @@ export function FileManagerDialogs(browser) {
 
             self.startedPromise.then((data) => {
                     if (data) {
-                        data.triggerEvent && flm.triggerEvent(data.triggerEvent[0], data.triggerEvent[1]);
+                        data.triggerEvent && data.triggerEvent[0].trigger(...data.triggerEvent[1]);
                         data.refresh && flm.refreshIfCurrentPath(data.refresh);
-                        data.notify && flm.actions.notify(data.notify[0], 'success', $type(data.notify[1]) ? data.notify[1] : 10000);
+                        data.notify && flm.actions.notify(data.notify[0], 'success',
+                            $type(data.notify[1]) ? data.notify[1] : 10000);
                     }
                     return data;
                 },
@@ -275,7 +276,8 @@ export function FileManagerDialogs(browser) {
                         });
                     } else {
                         self.hide(diagId);
-                        flm.utils.logError(errData.errcode ? errData.errcode : "", errData.msg || errData);
+                        //flm.utils.logError(errData.errcode ? errData.errcode : "", errData.msg || errData);
+                        flm.actions.notify(errData.errors[0], 'error', 10000);
                     }
 
                     return errData;
@@ -308,7 +310,7 @@ export function FileManagerDialogs(browser) {
     }
 
     this.updateTargetPath = function (container, path) {
-        var ele = self.dirBrowserInput(container);
+        const ele = self.dirBrowserInput(container);
         //path = flm.addJailPath(path);
         return ele[0].tagName.toLowerCase() === 'input' ? ele.val(path) : ele.text(path);
     }
