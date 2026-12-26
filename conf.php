@@ -43,7 +43,7 @@ $config['extensions']['text'] = '\\.(?:txt|nfo|sfv|md5|csv|log|rc|out|ini|conf|c
 // Mkdir permissions
 $config['mkdperm'] = 755; // passed as is to mkdir -m, so not an octal literal
 
-// Debug and unicode fix
+// Debug: if true, all requests are written to the PHP log, including archive passwords
 $config['debug'] = false;
 $config['unicode_emoji_fix'] = false;
 ?>

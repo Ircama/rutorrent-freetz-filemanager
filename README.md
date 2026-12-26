@@ -8,6 +8,9 @@ Features:
  - Enhanced UI with time field, ls-style permissions, user/group columns
  - Directory size display
  - Archive browsing with raw output display
+ - Optional logging of the requests to the PHP log (`$config['debug'] = true;` in `conf.php`, disabled by default)
+
+Based on rutorrent-filemanager 1.6.0 with its later fixes (up to b88cf1f).
 
 
 # rutorrent-filemanager

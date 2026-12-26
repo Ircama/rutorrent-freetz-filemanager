@@ -301,30 +301,30 @@ class Filesystem
      */
     public function listDir($directory_path)
     {
-        error_log("filesystem listDir START: directory_path input = $directory_path");
+        Helper::debugLog("filesystem listDir START: directory_path input = $directory_path");
         $directory_path = $this->rootPath($directory_path);
-        error_log("filesystem listDir: after rootPath = $directory_path");
+        Helper::debugLog("filesystem listDir: after rootPath = $directory_path");
         
         // Check if directory exists and is readable
-        error_log("filesystem listDir: checking is_dir...");
+        Helper::debugLog("filesystem listDir: checking is_dir...");
         $is_dir_result = is_dir($directory_path);
-        error_log("filesystem listDir: is_dir result = " . ($is_dir_result ? 'true' : 'false'));
+        Helper::debugLog("filesystem listDir: is_dir result = " . ($is_dir_result ? 'true' : 'false'));
         
         if (!$is_dir_result) {
             error_log("filesystem listDir: ERROR - directory does not exist: $directory_path");
             throw new \Exception("Directory does not exist: $directory_path", 1);
         }
         
-        error_log("filesystem listDir: checking is_readable...");
+        Helper::debugLog("filesystem listDir: checking is_readable...");
         $is_readable_result = is_readable($directory_path);
-        error_log("filesystem listDir: is_readable result = " . ($is_readable_result ? 'true' : 'false'));
+        Helper::debugLog("filesystem listDir: is_readable result = " . ($is_readable_result ? 'true' : 'false'));
         
         if (!$is_readable_result) {
             error_log("filesystem listDir: ERROR - directory not readable: $directory_path");
             throw new \Exception("Directory not readable: $directory_path", 1);
         }
         
-        error_log("filesystem listDir: using native PHP scandir...");
+        Helper::debugLog("filesystem listDir: using native PHP scandir...");
         // Use native PHP functions for local filesystem
         $files = @scandir($directory_path);
         if ($files === false) {
@@ -332,7 +332,7 @@ class Filesystem
             throw new \Exception("Failed to list directory: " . $directory_path, 1);
         }
         
-        error_log("filesystem listDir: processing " . count($files) . " files...");
+        Helper::debugLog("filesystem listDir: processing " . count($files) . " files...");
         $output = [];
         foreach ($files as $file) {
             if ($file === '.' || $file === '..') continue;
@@ -367,7 +367,7 @@ class Filesystem
             ];
         }
         
-        error_log("filesystem listDir: returning " . count($output) . " items");
+        Helper::debugLog("filesystem listDir: returning " . count($output) . " items");
         return $output;
     }
 

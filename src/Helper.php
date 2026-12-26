@@ -108,6 +108,14 @@ class Helper
         return !is_null($section) ? self::$config[$section] : self::$config;
     }
 
+    /**
+     * Write to the PHP error log, only if $config['debug'] is enabled in conf.php
+     */
+    public static function debugLog(string $message): void
+    {
+        !empty(self::getConfig()['debug']) && error_log($message);
+    }
+
     public static function getTorrentHashFilepath($hash, $fno)
     {
 

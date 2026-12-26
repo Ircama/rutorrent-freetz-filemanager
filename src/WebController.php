@@ -88,7 +88,7 @@ class WebController extends BaseController
 
         $sf = $this->flm()->getFsPath($data['target']);
         
-        error_log("filemanager fileDownload: target = " . $data['target'] . ", full path = $sf");
+        Helper::debugLog("filemanager fileDownload: target = " . $data['target'] . ", full path = $sf");
 
         // Custom download to avoid sendfile.php warnings
         if (file_exists($sf) && is_readable($sf)) {

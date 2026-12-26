@@ -52,7 +52,7 @@ class NfoView
         
         $endTime = microtime(true);
         $duration = $endTime - $startTime;
-        error_log("NfoView::get() - File: {$this->file}, Size: {$fileSize} bytes, Duration: {$duration} seconds");
+        Helper::debugLog("NfoView::get() - File: {$this->file}, Size: {$fileSize} bytes, Duration: {$duration} seconds");
         
         return $contents;
     }

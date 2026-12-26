@@ -28,7 +28,7 @@ abstract class BaseController
         
         // Use config root if set, else topDirectory, else /tmp
         $rootDir = $this->config['root'] ?? $topDirectory ?? '/tmp';
-        error_log("filemanager BaseController: using rootDir = $rootDir");
+        Helper::debugLog("filemanager BaseController: using rootDir = $rootDir");
         
         $this->flm = new FileManager(
             new Filesystem($rootDir),
@@ -42,16 +42,16 @@ abstract class BaseController
     public function handleRequest()
     {
 
-        error_log("filemanager debug: _POST: " . json_encode($_POST));
-        error_log("filemanager debug: _GET: " . json_encode($_GET));
-        error_log("filemanager debug: _SERVER: " . json_encode([
+        Helper::debugLog("filemanager debug: _POST: " . json_encode($_POST));
+        Helper::debugLog("filemanager debug: _GET: " . json_encode($_GET));
+        Helper::debugLog("filemanager debug: _SERVER: " . json_encode([
             'REQUEST_METHOD' => $_SERVER['REQUEST_METHOD'] ?? '',
             'SCRIPT_NAME' => $_SERVER['SCRIPT_NAME'] ?? '',
             'REQUEST_URI' => $_SERVER['REQUEST_URI'] ?? ''
         ]));
         global $topDirectory;
-        error_log("filemanager debug: topDirectory: " . (isset($topDirectory) ? $topDirectory : 'not set'));
-        error_log("filemanager debug: config: " . json_encode($this->config));
+        Helper::debugLog("filemanager debug: topDirectory: " . (isset($topDirectory) ? $topDirectory : 'not set'));
+        Helper::debugLog("filemanager debug: config: " . json_encode($this->config));
 
         // Special-case: allow GET only for a strict allowlist of binary responses
         // (needed for <img src="..."> which cannot POST)
