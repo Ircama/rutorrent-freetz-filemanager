@@ -41,7 +41,7 @@ $config['extensions']['checksum']['SHA256'] = 'sha256sum';
 $config['extensions']['text'] = '\\.(?:txt|nfo|sfv|md5|csv|log|rc|out|ini|conf|cfg|json|xml|html?|css|js|sh|py|pl|php|md)$';
 
 // Mkdir permissions
-$config['mkdperm'] = 0755;
+$config['mkdperm'] = 755; // passed as is to mkdir -m, so not an octal literal
 
 // Debug and unicode fix
 $config['debug'] = false;
